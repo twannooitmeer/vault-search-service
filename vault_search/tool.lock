@@ -1,6 +1,6 @@
 {
   "repository": "twannooitmeer/claude-obsidian",
-  "commit": "1d472a113c5896c95c547b8f2482aaa6104afbdc",
+  "commit": "fd29d6eeb669bd89fc5d6ecd444c47747d382ee8",
   "path": "bin/vault-search",
-  "sha256": "32465ac369fb7d68e1f4fd40fd8033cb8d7185389d237a7bde93d03f363c2f92"
+  "sha256": "8af3ad8b2a4d1f9438e047015610af902f2d9c2654df1a1f44ed069ef59aaf37"
 }
