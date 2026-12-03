@@ -1,0 +1,25 @@
+[project]
+name = "vault-search"
+version = "0.1.0"
+description = "Search an Obsidian vault by meaning: bin/vault-search's lexical ranking fused with local embeddings in pgvector."
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "pydantic>=2.9",
+  "pydantic-settings>=2.6",
+  "psycopg[binary]>=3.2",
+  # The embedder (vault_search/embedder.py). Imported lazily, so the stdlib
+  # tests never need them.
+  "onnxruntime>=1.20",
+  "tokenizers>=0.20",
+  "numpy>=2.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"

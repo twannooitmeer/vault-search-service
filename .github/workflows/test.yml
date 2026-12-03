@@ -1,0 +1,35 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg18
+        env:
+          POSTGRES_USER: vaultsearch
+          POSTGRES_PASSWORD: ci-only-throwaway
+          POSTGRES_DB: vaultsearch
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U vaultsearch -d vaultsearch"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgresql://vaultsearch:ci-only-throwaway@localhost:5432/vaultsearch
+      VAULT_SEARCH_TOOL: ${{ github.workspace }}/tool/vault-search
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install from the lock
+        run: uv sync --frozen --python 3.12
+      - name: Fetch the pinned lexical tool
+        run: uv run python scripts/fetch_tool.py
+      - name: Tests
+        run: uv run python -m unittest discover -s tests -v
